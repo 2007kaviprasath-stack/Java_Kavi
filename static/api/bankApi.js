@@ -6,9 +6,9 @@ const API_MODE =
     "live";
 
 const API_BASE =
-    (location.port === "8081" || location.port === "8090" || location.port === "8080")
-        ? "/api/v1"
-        : "http://localhost:8081/api/v1";
+    (location.protocol === "file:" || location.port === "5500" || location.port === "8000")
+        ? "http://localhost:8081/api/v1"
+        : "/api/v1";
 
 /** List endpoints return either [...] (legacy/mock) or { content: [...] } (Phase 10 paged). */
 function listItems(data) {
