@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: java-kavi-bank
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: BANK_REPOSITORY
+        value: jpa
+      - key: BANK_DDL_AUTO
+        value: validate
+      - key: BANK_DB_URL
+        sync: false
+      - key: BANK_DB_USER
+        sync: false
+      - key: BANK_DB_PASSWORD
+        sync: false
+      - key: BANK_JWT_SECRET
+        generateValue: true
