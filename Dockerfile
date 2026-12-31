@@ -8,6 +8,7 @@ RUN mvn -q dependency:go-offline -B
 
 # Build fat jar (skip tests — CI runs them separately)
 COPY src/ src/
+COPY static/ src/main/resources/static/
 RUN mvn -q clean package -Dmaven.test.skip=true
 
 # ── Stage 2: runtime ──
